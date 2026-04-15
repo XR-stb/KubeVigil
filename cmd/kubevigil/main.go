@@ -15,6 +15,7 @@ import (
 	"github.com/XR-stb/kubevigil/internal/analyzer"
 	"github.com/XR-stb/kubevigil/internal/collector"
 	"github.com/XR-stb/kubevigil/internal/config"
+	"github.com/XR-stb/kubevigil/internal/server"
 )
 
 // Build-time variables (set by -ldflags)
@@ -79,10 +80,22 @@ Examples:
 	serveCmd := &cobra.Command{
 		Use:   "serve",
 		Short: "Start the KubeVigil web dashboard and API server",
+		Long: `Start the KubeVigil web server with dashboard UI, REST API,
+and continuous monitoring with periodic scanning.
+
+Examples:
+  kubevigil serve                    # Start with default config
+  kubevigil serve --config my.yaml   # Custom config file`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			fmt.Println("🚀 Starting KubeVigil server...")
-			fmt.Println("⚠️  Web dashboard coming in Phase 2!")
-			return nil
+			cfg, err := config.Load(configPath)
+			if err != nil {
+				return fmt.Errorf("load config: %w", err)
+			}
+			srv, err := server.NewServer(cfg)
+			if err != nil {
+				return fmt.Errorf("init server: %w", err)
+			}
+			return srv.Start()
 		},
 	}
 

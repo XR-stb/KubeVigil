@@ -31,12 +31,12 @@ KubeVigil:               AI detects trend → Warns you early → You prevent th
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| 🩺 **Smart Diagnostics** | 20+ built-in analyzers detect common K8s issues (CrashLoopBackOff, OOMKilled, misconfigured resources, security risks) | 🚧 Phase 1 |
-| 🤖 **AI-Enhanced Analysis** | LLM provides root cause analysis, detailed explanations, and fix suggestions in plain language | 🚧 Phase 1 |
-| 🔮 **Predictive Alerts** | Time-series forecasting predicts CPU/memory exhaustion, disk full, SLA violations _before_ they happen | 📋 Phase 3 |
-| 💰 **Cost Optimization** | Identifies wasted resources, over-provisioned workloads, and gives right-sizing recommendations | 📋 Phase 4 |
-| 🏥 **Health Scoring** | 0-100 health score per namespace/workload with trend visualization | 📋 Phase 2 |
-| 📊 **Web Dashboard** | Beautiful, intuitive dashboard with AI-generated insights | 📋 Phase 2 |
+| 🩺 **Smart Diagnostics** | 20+ built-in analyzers detect common K8s issues (CrashLoopBackOff, OOMKilled, misconfigured resources, security risks) | ✅ Ready |
+| 🤖 **AI-Enhanced Analysis** | LLM provides root cause analysis, detailed explanations, and fix suggestions in plain language | ✅ Ready |
+| 🔮 **Predictive Alerts** | Time-series forecasting predicts CPU/memory exhaustion, disk full, SLA violations _before_ they happen | ✅ Ready |
+| 💰 **Cost Optimization** | Identifies wasted resources, over-provisioned workloads, and gives right-sizing recommendations | ✅ Ready |
+| 🏥 **Health Scoring** | 0-100 health score per namespace/workload with trend visualization | ✅ Ready |
+| 📊 **Web Dashboard** | Beautiful, intuitive dashboard with AI-generated insights | ✅ Ready |
 | 🔔 **Multi-Channel Alerts** | WeCom, DingTalk, Feishu, Slack, Telegram, Email, Webhook | ✅ Ready |
 | 🇨🇳 **Chinese Native** | First-class Chinese language support for diagnostics and suggestions | ✅ Ready |
 
@@ -145,10 +145,10 @@ See [full configuration reference](docs/configuration.md) for all options.
 ## 🗺️ Roadmap
 
 - [x] **Phase 0**: Project skeleton, CLI framework, provider interfaces
-- [ ] **Phase 1**: K8s scanning + AI diagnostics (current)
-- [ ] **Phase 2**: Web dashboard + health scoring
-- [ ] **Phase 3**: Predictive alerting with time-series forecasting
-- [ ] **Phase 4**: Cost analysis + optimization recommendations
+- [x] **Phase 1**: K8s scanning + AI diagnostics (12 rules, 5 analyzers)
+- [x] **Phase 2**: Web dashboard + health scoring + REST API
+- [x] **Phase 3**: Prometheus integration + predictive alerting (linear regression + anomaly detection)
+- [x] **Phase 4**: Cost analysis + optimization recommendations
 - [ ] **Phase 5**: K8s Operator, multi-cluster, ChatOps
 
 ## 🤝 Contributing
