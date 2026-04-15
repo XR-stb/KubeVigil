@@ -1,0 +1,33 @@
+# KubeVigil Docker Compose - Development / Single Node Deployment
+# Usage: docker-compose -f deploy/docker-compose.yaml up -d
+
+version: "3.8"
+
+services:
+  kubevigil:
+    build:
+      context: ../
+      dockerfile: deploy/docker/Dockerfile
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./kubevigil.yaml:/etc/kubevigil/kubevigil.yaml:ro
+      - kubevigil-data:/app/data
+      - ~/.kube/config:/home/kubevigil/.kube/config:ro
+    environment:
+      - KUBEVIGIL_LOG_LEVEL=info
+    restart: unless-stopped
+
+  # Optional: Local Ollama for AI analysis
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    # Pull a model after starting:
+    # docker exec -it ollama ollama pull qwen2.5:7b
+
+volumes:
+  kubevigil-data:
+  ollama-data:
