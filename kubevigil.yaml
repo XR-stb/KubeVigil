@@ -1,0 +1,108 @@
+# KubeVigil Configuration
+# Documentation: https://github.com/XR-stb/kubevigil
+
+# General
+log_level: info        # debug, info, warn, error
+language: zh           # zh (中文) or en (English)
+data_dir: ./data       # Data storage directory
+
+# Kubernetes Connection
+kubernetes:
+  kubeconfig: ""       # Empty = in-cluster or ~/.kube/config
+  namespaces: []       # Empty = all namespaces
+  exclude_namespaces:
+    - kube-system
+    - kube-public
+    - kube-node-lease
+
+# Prometheus (Optional, for metrics & forecasting)
+prometheus:
+  enabled: false
+  endpoint: "http://prometheus:9090"
+
+# AI Provider Configuration
+# Supported: ollama, openai, deepseek, qianwen, gemini, custom
+ai:
+  provider: ollama     # Active provider
+  max_tokens: 4096     # Max tokens per AI call
+  cache_ttl: 30        # Cache results for N minutes
+
+  ollama:
+    endpoint: "http://localhost:11434"
+    model: "qwen2.5:7b"
+
+  openai:
+    api_key: ""        # Or set KUBEVIGIL_AI_OPENAI_API_KEY env var
+    model: "gpt-4o"
+    base_url: "https://api.openai.com/v1"
+
+  deepseek:
+    api_key: ""
+    model: "deepseek-chat"
+    base_url: "https://api.deepseek.com/v1"
+
+  qianwen:
+    api_key: ""
+    model: "qwen-turbo"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+  gemini:
+    api_key: ""
+    model: "gemini-2.0-flash"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+
+  custom:
+    api_key: ""
+    model: ""
+    base_url: ""       # Any OpenAI-compatible API endpoint
+
+# Notification Channels
+notifiers:
+  webhook:
+    enabled: false
+    url: ""
+    secret: ""
+
+  wecom:                # 企业微信
+    enabled: false
+    webhook_url: ""
+
+  dingtalk:             # 钉钉
+    enabled: false
+    webhook_url: ""
+    secret: ""
+
+  feishu:               # 飞书
+    enabled: false
+    webhook_url: ""
+    secret: ""
+
+  slack:
+    enabled: false
+    webhook_url: ""
+    channel: "#kubevigil"
+
+  telegram:
+    enabled: false
+    token: ""
+    chat_id: ""
+
+  email:
+    enabled: false
+    host: ""
+    port: 587
+    username: ""
+    password: ""
+    from: ""
+    to: []
+
+# Scanner Settings
+scanner:
+  interval_seconds: 300  # Scan every 5 minutes
+  enabled_analyzers: []  # Empty = all analyzers
+  ai_enhanced: true      # Use AI to enhance diagnosis results
+
+# Web Dashboard
+server:
+  host: "0.0.0.0"
+  port: 9090
